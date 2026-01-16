@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent-Driven Task</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1>🤖 Agent-Driven Task</h1>
+      <p class="subtitle">AI agents working together to break down your goals</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+      <div class="welcome-card">
+        <h2>Transform your goals into actionable plans</h2>
+        <p>Our AI agent system analyzes, decomposes, validates, and explains your tasks</p>
+        
+        <form id="goal-form">
+          <div class="form-group">
+            <label for="goal-input">What would you like to accomplish?</label>
+            <textarea 
+              id="goal-input" 
+              placeholder="e.g., Build a personal finance tracker web app"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="timeframe">Timeframe (optional)</label>
+            <input 
+              type="text" 
+              id="timeframe" 
+              placeholder="e.g., 2 weeks"
+            >
+          </div>
+          
+          <div class="form-group">
+            <label for="expertise">Your expertise level (optional)</label>
+            <select id="expertise">
+              <option value="">Select...</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn btn-primary">
+            Generate Plan with AI Agents
+          </button>
+        </form>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="feature-icon">🔍</span>
+          <h3>Analyzer Agent</h3>
+          <p>Understands your goal deeply</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔨</span>
+          <h3>Decomposer Agent</h3>
+          <p>Breaks down into tasks</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">✅</span>
+          <h3>Validator Agent</h3>
+          <p>Ensures quality & feasibility</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔄</span>
+          <h3>Refiner Agent</h3>
+          <p>Improves based on feedback</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📖</span>
+          <h3>Explainer Agent</h3>
+          <p>Explains the reasoning</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline Screen -->
+    <div id="pipeline-screen" class="screen">
+      <div class="pipeline-container">
+        <h2>AI Agents Working...</h2>
+        <div id="pipeline-stages"></div>
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+      <!-- Quality Metrics -->
+      <div id="quality-metrics" class="metrics-card"></div>
+
+      <!-- Explanation -->
+      <div id="explanation-section" class="explanation-card"></div>
+
+      <!-- Tasks -->
+      <div class="tasks-header">
+        <h2>Your Action Plan</h2>
+        <div class="task-filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="high">High Priority</button>
+          <button class="filter-btn" data-filter="incomplete">To Do</button>
+        </div>
+      </div>
+
+      <div id="tasks-list"></div>
+
+      <!-- Feedback -->
+      <div class="feedback-section">
+        <h3>Want to refine this plan?</h3>
+        <form id="feedback-form">
+          <textarea 
+            id="feedback-input" 
+            placeholder="Tell the AI agents how to improve this plan..."
+            rows="3"
+          ></textarea>
+          <button type="submit" class="btn btn-secondary">
+            Send to Refiner Agent
+          </button>
+        </form>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="start-over-btn" class="btn btn-outline">Start Over</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Task Detail Modal -->
+  <div id="task-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
